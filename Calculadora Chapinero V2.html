@@ -1,0 +1,432 @@
+Calculadora de CO2 corregida
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huella de Carbono en la localidad de Chapinero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; overflow-x: hidden; }
+        .step-container { display: none; min-height: 70vh; }
+        .step-active { display: flex; animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 10px; background: #e2e8f0; outline: none; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #10b981; cursor: pointer; border: 4px solid white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); transition: transform 0.2s; }
+        .slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
+        .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: #e2e8f0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .progress-dot.active { background: #10b981; transform: scale(1.5); box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+        .note-elegant { font-size: 0.75rem; color: #64748b; line-height: 1.6; border-left: 2px solid #e2e8f0; padding-left: 1rem; }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Navegación de Progreso Superior -->
+    <div class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-lg z-50 border-b border-slate-200/60 p-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <span class="font-bold text-emerald-600 tracking-tight text-sm uppercase">Chapinero Sostenible</span>
+            <div class="flex gap-3" id="progress-dots">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-4xl mx-auto pt-28 pb-32 px-6">
+        
+        <!-- PASO 1: INTRODUCCIÓN -->
+        <section id="step-1" class="step-container step-active flex-col items-center text-center justify-center">
+            <div class="inline-block bg-emerald-50 text-emerald-600 px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase mb-6 border border-emerald-100">
+                Horizonte de Gestión 2026
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-[1.1] tracking-tight">Huella de Carbono en la localidad de Chapinero</h1>
+            <p class="text-lg text-slate-500 mb-12 max-w-2xl font-medium">Análisis de sostenibilidad y balance ecológico para la comunidad chapineruna.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 w-full">
+                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <span class="block text-2xl font-black text-slate-800">184.757</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Habitantes</span>
+                </div>
+                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <span class="block text-2xl font-black text-slate-800">177.315</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Predios</span>
+                </div>
+                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <span class="block text-2xl font-black text-slate-800">58.583</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Árboles</span>
+                </div>
+                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100">
+                    <span class="block text-2xl font-black text-slate-800">52 km²</span>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Zonas Verdes</span>
+                </div>
+            </div>
+            
+            <button onclick="nextStep(2)" class="bg-slate-900 text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-emerald-600 transition-all shadow-xl active:scale-95">
+                Iniciar Evaluación
+            </button>
+        </section>
+
+        <!-- PASO 2: VIVIENDA Y ENERGÍA -->
+        <section id="step-2" class="step-container flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">1. Energía y Consumo Doméstico</h2>
+            <div class="note-elegant mb-8">
+                Según Scielo (2024), el consumo energético de subsistencia en Bogotá se fija en 130 kWh mensuales por hogar.
+            </div>
+            
+            <div class="bg-blue-50/50 p-8 rounded-[2rem] border border-blue-100 mb-8 flex justify-around text-center">
+                <div>
+                    <span class="block text-[10px] text-blue-500 uppercase font-bold mb-1">Consumo Anual Base</span>
+                    <span class="text-2xl font-black text-blue-900">1.560 kWh</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] text-blue-500 uppercase font-bold mb-1">Factor Emisión</span>
+                    <span class="text-2xl font-black text-slate-700">0.126 kg/kWh</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <label class="block font-bold text-slate-700 mb-6 text-sm">Eficiencia de los Hogares</label>
+                <input type="range" id="in-vivienda" class="slider" min="0.5" max="2" step="0.1" value="1" oninput="updateLive()">
+                <div class="flex justify-between text-[9px] mt-4 text-slate-400 font-bold uppercase tracking-widest">
+                    <span>Alta Eficiencia</span>
+                    <span>Línea Base</span>
+                    <span>Alto Consumo</span>
+                </div>
+            </div>
+
+            <div class="mt-auto flex justify-between items-center pt-12">
+                <button onclick="nextStep(1)" class="text-slate-400 font-bold hover:text-slate-600 transition-colors">Regresar</button>
+                <button onclick="nextStep(3)" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold shadow-lg">Siguiente: Movilidad</button>
+            </div>
+        </section>
+
+        <!-- PASO 3: MOVILIDAD -->
+        <section id="step-3" class="step-container flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">2. Movilidad y Transporte</h2>
+            <div class="note-elegant mb-8 text-justify">
+                Referencia: Observatorio Ambiental de Bogotá. El cálculo base considera 8.000 km/año por persona. Los buses de TransMilenio emiten solo 3,4 mg de material particulado por km·pasajero, siendo notablemente más eficientes que el transporte particular.
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-4 tracking-tighter">Población Flotante Diaria</label>
+                    <input type="range" id="in-flotante" class="slider" min="0" max="200" step="10" value="100" oninput="updateLive()">
+                    <span id="label-flotante" class="block mt-4 text-emerald-600 font-bold text-sm tracking-tight">+100% Impacto</span>
+                </div>
+                <div class="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-4 tracking-tighter">Preferencia de Transporte Público</label>
+                    <input type="range" id="in-congestion" class="slider" min="0.5" max="2" step="0.1" value="1" oninput="updateLive()">
+                    <span id="label-congestion" class="block mt-4 text-emerald-600 font-bold text-sm tracking-tight">Mezcla Modal Estándar</span>
+                </div>
+            </div>
+            
+            <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 mb-8">
+                <h4 class="text-[10px] font-bold text-slate-400 uppercase mb-4 tracking-widest text-center">Comparativa de Emisiones por Pasajero (g CO₂/km)</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 bg-white rounded-2xl border border-slate-200">
+                        <span class="block text-[9px] text-slate-400 uppercase font-bold">Motos >150cc</span>
+                        <span class="text-lg font-black text-red-500">167g</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl border border-slate-200">
+                        <span class="block text-[9px] text-slate-400 uppercase font-bold">Taxis</span>
+                        <span class="text-lg font-black text-orange-500">≈100g</span>
+                        <span class="block text-[8px] text-orange-400 font-bold">60% vs Motos</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl border border-slate-200">
+                        <span class="block text-[9px] text-slate-400 uppercase font-bold">Automóviles</span>
+                        <span class="text-lg font-black text-amber-500">≈93g</span>
+                        <span class="block text-[8px] text-amber-400 font-bold">56% vs Motos</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl border border-emerald-100">
+                        <span class="block text-[9px] text-emerald-600 uppercase font-bold">TransMilenio</span>
+                        <span class="text-lg font-black text-emerald-600">Mínimo*</span>
+                        <p class="text-[8px] text-slate-400">3,4mg MP/km</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto flex justify-between items-center pt-12">
+                <button onclick="nextStep(2)" class="text-slate-400 font-bold hover:text-slate-600 transition-colors">Atrás</button>
+                <button onclick="nextStep(4)" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold shadow-lg">Siguiente: Alimentación</button>
+            </div>
+        </section>
+
+        <!-- PASO 4: ALIMENTACIÓN -->
+        <section id="step-4" class="step-container flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">3. Alimentación y Dieta</h2>
+            <div class="note-elegant mb-8 text-justify">
+                De acuerdo con la National Library of Medicine (2023), el consumo de carne es un vector clave de emisiones individuales.
+            </div>
+            
+            <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 mb-8 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <div class="p-6 bg-orange-50/50 rounded-3xl border border-orange-100">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-[10px] uppercase font-bold text-orange-600 tracking-widest">Carne Bovina</span>
+                            <span class="text-[10px] font-bold text-slate-400">18.2 kg / año</span>
+                        </div>
+                        <div class="text-3xl font-black text-slate-800">16.55 <span class="text-xs font-medium text-slate-400">kg CO₂e/kg</span></div>
+                    </div>
+                    <div class="p-6 bg-emerald-50/50 rounded-3xl border border-emerald-100">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-[10px] uppercase font-bold text-emerald-600 tracking-widest">Carne Porcina</span>
+                            <span class="text-[10px] font-bold text-slate-400">11.4 kg / año</span>
+                        </div>
+                        <div class="text-3xl font-black text-slate-800">12.75 <span class="text-xs font-medium text-slate-400">kg CO₂e/kg</span></div>
+                    </div>
+                </div>
+
+                <label class="block font-bold text-slate-700 mb-6 text-sm">Ajuste de Dieta (Impacto de Proteína Animal)</label>
+                <input type="range" id="in-carne" class="slider" min="20" max="200" value="100" step="5" oninput="updateLive()">
+                <div class="flex justify-between text-[9px] mt-4 text-slate-400 font-bold uppercase tracking-widest">
+                    <span>Bajo Impacto</span>
+                    <span>Consumo Real</span>
+                    <span>Alto Impacto</span>
+                </div>
+            </div>
+
+            <div class="mt-auto flex justify-between items-center pt-12">
+                <button onclick="nextStep(3)" class="text-slate-400 font-bold hover:text-slate-600 transition-colors">Atrás</button>
+                <button onclick="nextStep(5)" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold shadow-lg">Siguiente: Residuos</button>
+            </div>
+        </section>
+
+        <!-- PASO 5: RESIDUOS -->
+        <section id="step-5" class="step-container flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-slate-800">4. Generación de Residuos</h2>
+            <div class="note-elegant mb-8 text-justify">
+                Referencia: Datos publicados por el Concejo de Bogotá. Un ciudadano promedio genera 360 kg de basura al año. La tasa nacional de aprovechamiento se sitúa actualmente en el 17%.
+            </div>
+
+            <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                <label class="block font-bold text-slate-700 mb-6 text-sm">Tasa de Aprovechamiento / Reciclaje</label>
+                <input type="range" id="in-reciclaje" class="slider" min="5" max="90" value="17" oninput="updateLive()">
+                <div class="flex justify-between text-[9px] mt-4 text-slate-400 font-bold uppercase tracking-widest">
+                    <span>Promedio Nacional (17%)</span>
+                    <span>Meta Local</span>
+                    <span>Circularidad Total</span>
+                </div>
+            </div>
+
+            <div class="mt-auto flex justify-between items-center pt-12">
+                <button onclick="nextStep(4)" class="text-slate-400 font-bold hover:text-slate-600 transition-colors">Atrás</button>
+                <button onclick="nextStep(6)" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold shadow-lg">Siguiente: Arbolado</button>
+            </div>
+        </section>
+
+        <!-- PASO 6: ARBOLADO URBANO -->
+        <section id="step-6" class="step-container flex-col">
+            <h2 class="text-3xl font-bold mb-2 text-slate-800">5. Sumideros de Carbono</h2>
+            <div class="note-elegant mb-8 text-justify">
+                Basado en EcoTree y el Censo Forestal Urbano. Chapinero cuenta con 58.583 árboles. Cada ejemplar captura un promedio de 25 kg de CO₂ al año.
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-emerald-50 p-6 rounded-3xl border border-emerald-100 text-center">
+                    <span class="block text-[9px] uppercase font-bold text-emerald-600 mb-1 tracking-widest">Chapinero</span>
+                    <span class="text-3xl font-black text-slate-800">58.583</span>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 text-center opacity-60">
+                    <span class="block text-[9px] uppercase font-bold text-slate-500 mb-1 tracking-widest">Usaquén</span>
+                    <span class="text-xl font-bold text-slate-700">133.527</span>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 text-center opacity-60">
+                    <span class="block text-[9px] uppercase font-bold text-slate-500 mb-1 tracking-widest">Suba</span>
+                    <span class="text-xl font-bold text-slate-700">321.176</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm mb-6">
+                <div class="p-6 bg-emerald-50/50 rounded-2xl mb-8 text-center">
+                    <span id="label-captura-total" class="text-4xl font-black text-emerald-700 tracking-tighter">1.464,6</span>
+                    <span class="block text-[10px] font-bold text-emerald-600 uppercase mt-1 tracking-widest">tCO₂ Capturadas Anualmente</span>
+                </div>
+                <label class="block font-bold text-slate-700 mb-6 text-xs uppercase tracking-widest text-center">Simulación: Ampliación del Arbolado Local</label>
+                <input type="range" id="in-arboles" class="slider" min="58583" max="300000" step="5000" value="58583" oninput="updateLive()">
+                <div class="flex justify-between text-[9px] mt-4 text-emerald-600 font-bold uppercase tracking-widest">
+                    <span>Actual</span>
+                    <span>Cerrar Brecha</span>
+                    <span>Máxima Capacidad</span>
+                </div>
+            </div>
+
+            <div class="mt-auto flex justify-between items-center pt-12">
+                <button onclick="nextStep(5)" class="text-slate-400 font-bold hover:text-slate-600 transition-colors">Atrás</button>
+                <button onclick="nextStep(7)" class="bg-emerald-600 text-white px-12 py-4 rounded-full font-bold shadow-xl active:scale-95">Balance Final</button>
+            </div>
+        </section>
+
+        <!-- PASO 7: RESULTADOS FINALES -->
+        <section id="step-7" class="step-container flex-col items-center">
+            <h2 class="text-2xl font-black mb-10 text-slate-900 uppercase tracking-tight text-center">Balance de Carbono Local</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-10">
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 text-center">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">Emisiones Totales (tCO₂)</span>
+                    <span id="res-total" class="text-4xl font-black text-slate-800 tracking-tighter">---</span>
+                </div>
+                <div class="bg-emerald-50/50 p-8 rounded-[2.5rem] shadow-sm border border-emerald-100 text-center">
+                    <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-2 block">Captura Arbórea (tCO₂)</span>
+                    <span id="res-captura" class="text-4xl font-black text-emerald-700 tracking-tighter">---</span>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-[2.5rem] shadow-2xl text-center text-white">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">tCO₂e por Habitante</span>
+                    <span id="res-capita" class="text-4xl font-black text-emerald-400 tracking-tighter">---</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-white p-10 rounded-[3rem] border border-slate-100 mb-12 flex flex-col md:flex-row items-center gap-12 shadow-sm">
+                <div class="w-full md:w-1/2 h-72">
+                    <canvas id="finalChart"></canvas>
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                        <div class="flex justify-between text-[10px] font-bold uppercase mb-3 tracking-widest">
+                            <span class="text-slate-500">Mitigación Natural Local</span>
+                            <span id="label-mitigacion" class="text-emerald-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div id="bar-mitigacion" class="bg-emerald-500 h-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 border-l-4 border-emerald-100 bg-emerald-50/30 rounded-r-2xl">
+                        <p class="text-[11px] text-slate-600 leading-relaxed italic text-justify">
+                            Balance integrado basado en comparativas de movilidad del Observatorio Ambiental, consumo energético de subsistencia y sumideros arbóreos urbanos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="nextStep(1)" class="text-slate-400 text-sm font-semibold hover:text-emerald-600 transition-colors uppercase tracking-widest mb-10">Reiniciar Simulación</button>
+        </section>
+
+    </main>
+
+    <script>
+        const POP_RES = 184757;
+        const PREDIOS = 177315;
+        const KG_BOVINO_BASE = 18.2; 
+        const KG_PORCINO_BASE = 11.4;
+        const FE_BOVINO = 16.55;
+        const FE_PORCINO = 12.75;
+        const KM_ANUAL_PERSONA = 8000;
+        const FE_MOVILIDAD_BASE = 0.105; // Promedio ponderado base
+        
+        let chart;
+
+        function nextStep(step) {
+            document.querySelectorAll('.step-container').forEach(s => s.classList.remove('step-active'));
+            document.getElementById(`step-${step}`).classList.add('step-active');
+            
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                if (index < step) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+
+            if(step === 7) updateLive();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateLive() {
+            // Energía
+            const vMod = parseFloat(document.getElementById('in-vivienda').value);
+            const e_vivienda = (PREDIOS * 1560 * 0.126 * vMod) / 1000;
+
+            // Movilidad - Ajustada por preferencia de transporte masivo vs particular
+            const flotantePct = parseInt(document.getElementById('in-flotante').value);
+            const popTotal = POP_RES * (1 + (flotantePct / 100));
+            const movMod = parseFloat(document.getElementById('in-congestion').value); // 0.5 (Más TM) a 2.0 (Más particulares)
+            const e_movilidad = (popTotal * KM_ANUAL_PERSONA * FE_MOVILIDAD_BASE * movMod) / 1000;
+            
+            document.getElementById('label-flotante').innerText = `+${flotantePct}% Impacto Poblacional`;
+            document.getElementById('label-congestion').innerText = movMod < 1 ? "Preferencia Transporte Público" : (movMod > 1 ? "Alta Dependencia Particular" : "Mezcla Modal Estándar");
+
+            // Alimentación
+            const dietaMod = parseInt(document.getElementById('in-carne').value) / 100;
+            const e_alimento = (popTotal * (KG_BOVINO_BASE * dietaMod * FE_BOVINO + KG_PORCINO_BASE * dietaMod * FE_PORCINO)) / 1000;
+
+            // Residuos
+            const reciclaje = parseInt(document.getElementById('in-reciclaje').value);
+            const tonBasuraTotales = (popTotal * 360) / 1000;
+            const e_residuos = (tonBasuraTotales * (1 - (reciclaje/100)) * 0.6); 
+
+            // Captura
+            const numArboles = parseInt(document.getElementById('in-arboles').value);
+            const tonCaptura = (numArboles * 25) / 1000;
+            document.getElementById('label-captura-total').innerText = tonCaptura.toLocaleString('es-CO', {maximumFractionDigits: 1});
+
+            const e_comercio = 95000; 
+
+            const totalEmisiones = e_vivienda + e_movilidad + e_alimento + e_residuos + e_comercio;
+            const balanceNeto = totalEmisiones - tonCaptura;
+            const capitaNeto = balanceNeto / POP_RES;
+
+            if(document.getElementById('res-total')) {
+                document.getElementById('res-total').innerText = Math.round(totalEmisiones).toLocaleString('es-CO');
+                document.getElementById('res-captura').innerText = Math.round(tonCaptura).toLocaleString('es-CO');
+                document.getElementById('res-capita').innerText = capitaNeto.toFixed(2);
+                
+                const mitPct = (tonCaptura / totalEmisiones) * 100;
+                document.getElementById('label-mitigacion').innerText = mitPct.toFixed(1) + "%";
+                setTimeout(() => {
+                    document.getElementById('bar-mitigacion').style.width = Math.min(100, mitPct) + "%";
+                }, 100);
+            }
+
+            drawChart(e_vivienda, e_movilidad, e_alimento, e_residuos, e_comercio);
+        }
+
+        function drawChart(v, m, a, r, c) {
+            const data = [m, a, c, v, r];
+            const ctx = document.getElementById('finalChart');
+            if(!ctx) return;
+            
+            if (chart) {
+                chart.data.datasets[0].data = data;
+                chart.update();
+            } else {
+                chart = new Chart(ctx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Movilidad', 'Alimento', 'Comercio', 'Hogar', 'Residuos'],
+                        datasets: [{
+                            data: data,
+                            backgroundColor: ['#10b981', '#fbbf24', '#818cf8', '#60a5fa', '#f87171'],
+                            hoverOffset: 20,
+                            borderRadius: 8,
+                            borderWidth: 4,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { 
+                                position: 'right',
+                                labels: { 
+                                    boxWidth: 12, 
+                                    padding: 20,
+                                    usePointStyle: true,
+                                    font: { size: 11, weight: '600' } 
+                                }
+                            } 
+                        },
+                        cutout: '75%'
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
